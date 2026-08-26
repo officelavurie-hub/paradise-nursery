@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux'
-import { removeItem, incrementQuantity, decrementQuantity } from '../redux/CartSlice'
+import { removeItem, updateQuantity } from '../redux/CartSlice'
 import Navbar from './Navbar'
 
 function CartItem({ onNavigate }) {
@@ -10,6 +10,18 @@ function CartItem({ onNavigate }) {
 
   const handleCheckout = () => {
     alert('Checkout functionality coming soon!')
+  }
+
+  const handleIncrement = (item) => {
+    dispatch(updateQuantity({ name: item.name, quantity: item.quantity + 1 }))
+  }
+
+  const handleDecrement = (item) => {
+    if (item.quantity > 1) {
+      dispatch(updateQuantity({ name: item.name, quantity: item.quantity - 1 }))
+    } else {
+      dispatch(removeItem(item.name))
+    }
   }
 
   return (
@@ -29,9 +41,9 @@ function CartItem({ onNavigate }) {
                 <p>Unit Price: ${item.price.toFixed(2)}</p>
                 <p>Subtotal: ${(item.price * item.quantity).toFixed(2)}</p>
                 <div className="quantity-controls">
-                  <button onClick={() => dispatch(decrementQuantity(item.name))}>-</button>
+                  <button onClick={() => handleDecrement(item)}>-</button>
                   <span>{item.quantity}</span>
-                  <button onClick={() => dispatch(incrementQuantity(item.name))}>+</button>
+                  <button onClick={() => handleIncrement(item)}>+</button>
                 </div>
               </div>
               <button className="delete-btn" onClick={() => dispatch(removeItem(item.name))}>
